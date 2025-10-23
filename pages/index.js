@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Head from 'next/head'
 
 export default function Home() {
@@ -15,6 +15,17 @@ export default function Home() {
   const [scanResults, setScanResults] = useState(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
+  const [apiUrl, setApiUrl] = useState('')
+
+  // Initialize API URL on client side
+  useEffect(() => {
+    const url = process.env.NEXT_PUBLIC_API_URL || ''
+    setApiUrl(url)
+    
+    if (!url) {
+      console.error('NEXT_PUBLIC_API_URL is not configured')
+    }
+  }, [])
 
   const handleChange = (e) => {
     const { name, value } = e.target
@@ -31,7 +42,10 @@ export default function Home() {
     setScanResults(null)
 
     try {
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL
+      if (!apiUrl) {
+        throw new Error('API URL is not configured. Please contact support.')
+      }
+
       const response = await fetch(`${apiUrl}/scan/start`, {
         method: 'POST',
         headers: {
@@ -54,7 +68,7 @@ export default function Home() {
   }
 
   const generateDSARLink = (broker, email, fullName) => {
-    const apiUrl = process.env.NEXT_PUBLIC_API_URL
+    if (!apiUrl) return '#'
     return `${apiUrl}/dsar/generate?broker=${encodeURIComponent(broker)}&email=${encodeURIComponent(email)}&fullName=${encodeURIComponent(fullName)}`
   }
 
