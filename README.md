@@ -59,6 +59,14 @@ The application will be available at [http://localhost:3000](http://localhost:30
 ## Environment Variables
 
 - `NEXT_PUBLIC_API_URL`: Backend API URL for privacy scanning service
+  - **Local Development**: `http://localhost:5000`
+  - **Production**: `https://privacyscan-backend.onrender.com`
+
+## Deployment
+
+For deployment instructions, especially for Vercel, see **[DEPLOYMENT.md](./DEPLOYMENT.md)**.
+
+⚠️ **Important**: Make sure to set the `NEXT_PUBLIC_API_URL` environment variable in Vercel before deploying!
 
 ## Usage
 
